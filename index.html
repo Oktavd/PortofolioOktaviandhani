@@ -25,10 +25,17 @@
     <nav class="menu">
       <a href="#home" class="logo">oktdhaniputra</a>
       <div class="menu-link">
-        <a href="#home">Beranda</a>
-        <a href="#tentang">Tentang Saya</a>
-        <a href="#proyek">Portofolio</a>
-        <a href="#kontak">Kontak</a>
+        <a href="#home" data-i18n="nav.home">Beranda</a>
+        <a href="#tentang" data-i18n="nav.about">Tentang Saya</a>
+        <a href="#proyek" data-i18n="nav.projects">Portofolio</a>
+        <a href="#kontak" data-i18n="nav.contact">Kontak</a>
+
+        <!-- Pilihan bahasa -->
+        <div class="bahasa">
+          <button type="button" class="bhs aktif" data-bhs="id">ID</button>
+          <span>/</span>
+          <button type="button" class="bhs" data-bhs="en">EN</button>
+        </div>
       </div>
     </nav>
 
@@ -36,17 +43,17 @@
 
       <!-- Kiri: teks -->
       <div class="hero-teks muncul">
-        <p class="sapaan">Halo Semua, Saya</p>
+        <p class="sapaan" data-i18n="hero.greet">Halo Semua, Saya</p>
         <h1>Oktaviandhani Dwi C.P.</h1>
-        <p class="peran">Siswa TJKT di <strong>SMKN 2 Kudus</strong></p>
-        <p class="hero-deskripsi">
+        <p class="peran" data-i18n="hero.role">Siswa TJKT di <strong>SMKN 2 Kudus</strong></p>
+        <p class="hero-deskripsi" data-i18n="hero.desc">
           Website ini berisi portofolio singkat saya. Saya tertarik pada
           keamanan jaringan dan pemrograman software.
         </p>
         <div class="hero-tombol">
-          <a href="#kontak" class="tombol">Hubungi Saya</a>
+          <a href="#kontak" class="tombol" data-i18n="hero.contact">Hubungi Saya</a>
           <!-- Ganti nama file sesuai CV-mu. Simpan di folder files/ -->
-          <a href="files/CV dan Sertifikat Oktaviandhani.pdf" class="tombol-cv" download>Unduh CV dan Sertifikat</a>
+          <a href="files/CV dan Sertifikat Oktaviandhani.pdf" class="tombol-cv" download data-i18n="hero.cv">Unduh CV dan Sertifikat</a>
         </div>
       </div>
 
@@ -73,9 +80,9 @@
 
     <!-- Kanan: teks, info singkat, dan keahlian -->
     <div class="tentang-isi muncul">
-      <h2>Tentang Saya</h2>
+      <h2 data-i18n="about.title">Tentang Saya</h2>
       <p class="nama">Oktaviandhani Dwi C.P.</p>
-      <p class="deskripsi">
+      <p class="deskripsi" data-i18n="about.desc">
         Saya siswa TKJ yang tertarik pada keamanan jaringan dan pemrograman software.
         Saya menguasai subnetting, VLAN, dan firewall dasar, serta suka belajar mandiri
         lewat lab virtual. Saya ingin mendalami keamanan jaringan dan pemrograman software di perguruan tinggi.
@@ -84,11 +91,11 @@
       <!-- 3 kotak info singkat -->
       <div class="info">
         <div>
-          <span>Sekolah</span>
+          <span data-i18n="about.school">Sekolah</span>
           <strong>SMKN 2 Kudus</strong>
         </div>
         <div>
-          <span>Jurusan</span>
+          <span data-i18n="about.major">Jurusan</span>
           <strong>TJKT</strong>
         </div>
       </div>
@@ -97,8 +104,8 @@
       <div class="chips">
         <span>Subnetting</span>
         <span>VLAN</span>
-        <span>Firewall dasar</span>
-        <span>Programing C#</span>
+        <span data-i18n="about.firewall">Firewall dasar</span>
+        <span data-i18n="about.prog">Programing C#</span>
       </div>
     </div>
 
@@ -107,36 +114,36 @@
   <!-- ===== 3. SKILL ===== -->
   <section id="skill" class="skill">
     <div class="skill-isi muncul">
-      <h2>Skill</h2>
-      <p class="skill-sub">Kemampuan yang saya pelajari dan praktikkan</p>
+      <h2 data-i18n="skill.title">Skill</h2>
+      <p class="skill-sub" data-i18n="skill.sub">Kemampuan yang saya pelajari dan praktikkan</p>
 
       <!-- Tiap baris punya 10 bulatan. class="on" = terisi (putih), tanpa class = kosong -->
       <ul class="skill-daftar">
         <li class="skill-baris">
           <div>
             <span class="nama-skill">C#</span>
-            <small>Pemrograman</small>
+            <small data-i18n="skill.prog">Pemrograman</small>
           </div>
           <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
         </li>
         <li class="skill-baris">
           <div>
             <span class="nama-skill">Linux</span>
-            <small>Sistem operasi</small>
+            <small data-i18n="skill.os">Sistem operasi</small>
           </div>
           <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
         </li>
         <li class="skill-baris">
           <div>
-            <span class="nama-skill">Subneting</span>
-            <small>Jaringan</small>
+            <span class="nama-skill" data-i18n="skill.subnetting">Subneting</span>
+            <small data-i18n="skill.net">Jaringan</small>
           </div>
           <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
         </li>
         <li class="skill-baris">
           <div>
-            <span class="nama-skill">Konfigurasi</span>
-            <small>Jaringan</small>
+            <span class="nama-skill" data-i18n="skill.config">Konfigurasi</span>
+            <small data-i18n="skill.net">Jaringan</small>
           </div>
           <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
         </li>
@@ -146,8 +153,8 @@
 
   <!-- ===== 4. PROYEK ===== -->
   <section id="proyek" class="proyek">
-    <h2 class="muncul">Proyek</h2>
-    <p class="proyek-sub muncul">lihat apa saja yang telah saya buat</p>
+    <h2 class="muncul" data-i18n="proj.title">Proyek</h2>
+    <p class="proyek-sub muncul" data-i18n="proj.sub">lihat apa saja yang telah saya buat</p>
 
     <!-- 4 kartu proyek. Ganti nama file gambar dan teks penjelasannya sesuai proyekmu -->
     <div class="proyek-grid muncul">
@@ -155,18 +162,18 @@
       <article class="proyek-kartu">
         <div class="proyek-gambar" style="--gambar: url('img/FTTH.jpg')"></div>
         <div class="proyek-info">
-          <span class="tag jaringan">Jaringan</span>
+          <span class="tag jaringan" data-i18n="proj.tag.net">Jaringan</span>
           <h3>FTTH</h3>
-          <p>Jaringan internet fiber optik yang dipasang sampai ke rumah.</p>
+          <p data-i18n="proj.1.desc">Jaringan internet fiber optik yang dipasang sampai ke rumah.</p>
         </div>
       </article>
 
       <article class="proyek-kartu">
         <div class="proyek-gambar" style="--gambar: url('img/Mikrotik.png')"></div>
         <div class="proyek-info">
-          <span class="tag jaringan">Jaringan</span>
-          <h3>Konfigurasi Mikrotik</h3>
-          <p>Pengaturan router Mikrotik untuk mengatur dan mengamankan jaringan.</p>
+          <span class="tag jaringan" data-i18n="proj.tag.net">Jaringan</span>
+          <h3 data-i18n="proj.2.title">Konfigurasi Mikrotik</h3>
+          <p data-i18n="proj.2.desc">Pengaturan router Mikrotik untuk mengatur dan mengamankan jaringan.</p>
         </div>
       </article>
 
@@ -174,8 +181,8 @@
         <div class="proyek-gambar" style="--gambar: url('img/WebDebianFoto.jpg')"></div>
         <div class="proyek-info">
           <span class="tag server">Server</span>
-          <h3>Web Server Debian</h3>
-          <p>Server web di Debian yang menyajikan website agar bisa diakses.</p>
+          <h3 data-i18n="proj.3.title">Web Server Debian</h3>
+          <p data-i18n="proj.3.desc">Server web di Debian yang menyajikan website agar bisa diakses.</p>
         </div>
       </article>
 
@@ -183,8 +190,8 @@
         <div class="proyek-gambar" style="--gambar: url('img/editingevolved.png')"></div>
         <div class="proyek-info">
           <span class="tag software">Software</span>
-          <h3>Pembuatan Software Berbasis Bisnis</h3>
-          <p>Aplikasi yang dibuat untuk membantu kebutuhan usaha.</p>
+          <h3 data-i18n="proj.4.title">Pembuatan Software Berbasis Bisnis</h3>
+          <p data-i18n="proj.4.desc">Aplikasi yang dibuat untuk membantu kebutuhan usaha.</p>
         </div>
       </article>
 
@@ -197,37 +204,37 @@
 
       <!-- Kiri: daftar pengalaman -->
       <div>
-        <h2>Pengalaman</h2>
+        <h2 data-i18n="exp.title">Pengalaman</h2>
         <ul class="daftar">
           <li class="item">
-            <span class="kategori">Pendidikan</span>
-            <p>Siswa TJKT di SMKN 2 Kudus</p>
+            <span class="kategori" data-i18n="exp.cat.edu">Pendidikan</span>
+            <p data-i18n="exp.1">Siswa TJKT di SMKN 2 Kudus</p>
           </li>
           <li class="item">
-            <span class="kategori">Magang</span>
-            <p>Magang di PT. Media Sarana Data (GMEDIA)</p>
+            <span class="kategori" data-i18n="exp.cat.intern">Magang</span>
+            <p data-i18n="exp.2">Magang di PT. Media Sarana Data (GMEDIA)</p>
           </li>
           <li class="item">
-            <span class="kategori">Lomba</span>
-            <p>Peserta Lomba Pengembangan Website Sekolah Nasional JHIC 2025</p>
+            <span class="kategori" data-i18n="exp.cat.contest">Lomba</span>
+            <p data-i18n="exp.3">Peserta Lomba Pengembangan Website Sekolah Nasional JHIC 2025</p>
           </li>
           <li class="item">
-            <span class="kategori">Lomba</span>
-            <p>Peserta Lomba Kompetensi Siswa Kabupaten</p>
+            <span class="kategori" data-i18n="exp.cat.contest">Lomba</span>
+            <p data-i18n="exp.4">Peserta Lomba Kompetensi Siswa Kabupaten</p>
           </li>
           <li class="item">
-            <span class="kategori">Organisasi</span>
-            <p>Anggota Pengurus OSIS SMKN 2 Kudus selama 2 Periode</p>
+            <span class="kategori" data-i18n="exp.cat.org">Organisasi</span>
+            <p data-i18n="exp.5">Anggota Pengurus OSIS SMKN 2 Kudus selama 2 Periode</p>
           </li>
         </ul>
       </div>
 
       <!-- Kanan: prestasi -->
       <div>
-        <h2>Prestasi</h2>
+        <h2 data-i18n="ach.title">Prestasi</h2>
         <div class="prestasi">
-          <strong>Finalis</strong>
-          <p>Lomba Pengembangan Website Sekolah Nasional(JHIC 2025)</p>
+          <strong data-i18n="ach.finalist">Finalis</strong>
+          <p data-i18n="ach.desc">Lomba Pengembangan Website Sekolah Nasional(JHIC 2025)</p>
         </div>
       </div>
 
@@ -240,13 +247,13 @@
 
       <!-- Kiri: ajakan dan info kontak -->
       <div class="kontak-info">
-        <h2>Kontak</h2>
-        <p class="kontak-ajakan">
+        <h2 data-i18n="contact.title">Kontak</h2>
+        <p class="kontak-ajakan" data-i18n="contact.intro">
           Ada pertanyaan atau ingin berdiskusi? Kirim pesan, saya akan membalasnya secepatnya.
         </p>
         <ul class="kontak-daftar">
           <li>
-            <span>Akun</span>
+            <span data-i18n="contact.account">Akun</span>
             <p>@oktdhaniputra</p>
           </li>
           <li>
@@ -258,13 +265,13 @@
 
       <!-- Kanan: form. Pesan akan dikirim lewat WhatsApp (lihat script di bawah) -->
       <form id="formPesan">
-        <label>Nama
+        <label><span data-i18n="form.name">Nama</span>
           <input type="text" id="nama" required>
         </label>
-        <label>Pesan
+        <label><span data-i18n="form.message">Pesan</span>
           <textarea id="pesan" required></textarea>
         </label>
-        <button type="submit">Kirim pesan</button>
+        <button type="submit" data-i18n="form.send">Kirim pesan</button>
       </form>
 
     </div>
@@ -273,12 +280,12 @@
 
   <!-- Navigasi titik di sisi kanan: menunjukkan bagian yang sedang dibaca -->
   <nav class="titik-nav" aria-label="Navigasi bagian">
-    <a href="#home" title="Beranda" class="aktif"></a>
-    <a href="#tentang" title="Tentang Saya"></a>
-    <a href="#skill" title="Skill"></a>
-    <a href="#proyek" title="Proyek"></a>
-    <a href="#pengalaman" title="Pengalaman"></a>
-    <a href="#kontak" title="Kontak"></a>
+    <a href="#home" title="Beranda" data-i18n-title="nav.home" class="aktif"></a>
+    <a href="#tentang" title="Tentang Saya" data-i18n-title="nav.about"></a>
+    <a href="#skill" title="Skill" data-i18n-title="skill.title"></a>
+    <a href="#proyek" title="Proyek" data-i18n-title="proj.title"></a>
+    <a href="#pengalaman" title="Pengalaman" data-i18n-title="exp.title"></a>
+    <a href="#kontak" title="Kontak" data-i18n-title="contact.title"></a>
   </nav>
 
   <script>
@@ -288,7 +295,7 @@
       e.preventDefault();
       var nama = document.getElementById('nama').value;
       var isi = document.getElementById('pesan').value;
-      var teks = 'Halo, saya ' + nama + '. ' + isi;
+      var teks = salam[bahasaAktif] + nama + '. ' + isi;   // salam & bahasaAktif ada di bahasa.js
       var url = 'https://wa.me/6289673175111?text=' + encodeURIComponent(teks);
       window.open(url, '_blank');
     });
@@ -340,6 +347,9 @@
       pengamatMuncul.observe(el);
     });
   </script>
+
+  <!-- Terjemahan dan tombol pilihan bahasa -->
+  <script src="bahasa.js"></script>
 
 </body>
 </html>
