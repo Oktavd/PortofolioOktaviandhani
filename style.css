@@ -203,15 +203,15 @@ h2 {
   border-radius: 50%;
 }
 
-/* Layar kecil: teks di atas, foto di bawah */
+/* Layar kecil (HP): foto profil disembunyikan, hanya teks yang tampil */
 @media (max-width: 800px) {
   .hero-isi {
     flex-direction: column;
     justify-content: center;
-    padding: 10px 24px 0;
+    padding: 10px 24px 40px;
     gap: 24px;
   }
-  .hero-foto img { height: 340px; }
+  .hero-foto { display: none; }
 }
 
 /* ===== 2. TENTANG SAYA ===== */
@@ -675,7 +675,7 @@ textarea:focus {
   border-bottom-color: #fff;
 }
 
-button {
+#formPesan button {
   align-self: flex-start;
   padding: 12px 32px;
   background: transparent;
@@ -687,7 +687,7 @@ button {
   transition: background 0.2s, color 0.2s;
 }
 
-button:hover {
+#formPesan button:hover {
   background: #fff;
   color: #0a1d4d;
 }
@@ -856,9 +856,13 @@ button:focus-visible {
   color: #bbb;               /* warna garis miring pemisah */
 }
 
-/* all: unset menghapus gaya tombol bawaan, supaya tampil sebagai teks biasa */
+/* Tombol dibuat tampil seperti teks biasa */
 .menu .bhs {
-  all: unset;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
   cursor: pointer;
   color: #8a8a8a;
   font-size: 0.9rem;
