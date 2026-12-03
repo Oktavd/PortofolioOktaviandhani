@@ -1,0 +1,865 @@
+/* ===== PENGATURAN DASAR ===== */
+/* Reset: hilangkan jarak bawaan browser */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* klik menu = geser halus */
+  scroll-snap-type: y proximity; /* geser otomatis "menempel" ke tiap halaman */
+}
+
+/* SETIAP BAGIAN = 1 LAYAR PENUH.
+   100vh = tinggi layar. 100svh dipakai di HP supaya tidak terpotong bar browser.
+   Isi bagian dibuat rata tengah secara vertikal. */
+.hero, .tentang, .skill, .proyek, .pengalaman, .kontak {
+  min-height: 100vh;
+  min-height: 100svh;
+  scroll-snap-align: start;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: #111;
+  line-height: 1.6;
+}
+
+h2 {
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+/* ===== 1. HOME ===== */
+/* Warna utama disimpan di sini. Ganti satu kali, berubah di semua tempat yang memakainya */
+:root {
+  --utama: #6d28d9;   /* ungu */
+  --gelap: #111a3a;   /* biru gelap untuk judul */
+  --latar: #ffffff;   /* warna latar putih, dipakai di semua halaman terang */
+}
+
+.hero {
+  background: var(--latar);
+  color: var(--gelap);
+  display: flex;
+  flex-direction: column;    /* menu di atas, isi di bawahnya */
+}
+
+/* ----- Menu atas ----- */
+.menu {
+  display: flex;
+  justify-content: space-between;   /* logo kiri, link kanan */
+  align-items: center;
+  padding: 28px 48px;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--utama);
+  text-decoration: none;
+}
+
+.menu-link {
+  display: flex;
+  gap: 48px;
+}
+
+.menu-link a {
+  position: relative;
+  color: #111;
+  text-decoration: none;
+}
+
+/* Garis tipis yang memanjang di bawah menu saat kursor di atasnya */
+.menu-link a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1.5px;
+  background: var(--utama);
+  transition: width 0.25s;
+}
+
+.menu-link a:hover::after {
+  width: 100%;
+}
+
+.menu-link a:hover {
+  color: var(--utama);
+}
+
+/* ----- Isi home: teks kiri, foto kanan ----- */
+.hero-isi {
+  flex: 1;                   /* isi mengambil sisa tinggi layar */
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-teks {
+  max-width: 560px;
+}
+
+.sapaan {
+  color: var(--utama);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);   /* mengecil otomatis di layar kecil */
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--gelap);
+}
+
+.peran {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.peran strong {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--gelap);
+}
+
+.hero-deskripsi {
+  margin: 24px 0 32px;
+  color: #667085;
+}
+
+.tombol {
+  display: inline-block;
+  padding: 16px 40px;
+  background: var(--utama);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.tombol:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+/* Dua tombol berdampingan */
+.hero-tombol {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;           /* di HP tombol turun ke bawah kalau tidak muat */
+}
+
+/* Tombol CV: hanya garis, supaya "Hubungi Saya" tetap yang utama */
+.tombol-cv {
+  display: inline-block;
+  padding: 14px 38px;        /* sedikit lebih kecil karena ada garis 2px */
+  border: 2px solid var(--utama);
+  color: var(--utama);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tombol-cv:hover {
+  background: var(--utama);
+  color: #fff;
+}
+
+/* ----- Foto dengan lingkaran di belakang ----- */
+.hero-foto {
+  position: relative;
+  align-self: flex-end;      /* foto menempel di bagian bawah layar */
+}
+
+.hero-foto img {
+  position: relative;        /* di atas lingkaran */
+  display: block;
+  height: min(78vh, 560px);
+  width: auto;
+  max-width: 100%;
+}
+
+.lingkaran {
+  position: absolute;
+  width: 80%;
+  aspect-ratio: 1;           /* tinggi = lebar, jadi bulat */
+  left: 10%;
+  top: 12%;
+  background: var(--utama);
+  border-radius: 50%;
+}
+
+/* Layar kecil: teks di atas, foto di bawah */
+@media (max-width: 800px) {
+  .hero-isi {
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 24px 0;
+    gap: 24px;
+  }
+  .hero-foto img { height: 340px; }
+}
+
+/* ===== 2. TENTANG SAYA ===== */
+.tentang {
+  display: flex;
+  align-items: center;       /* rata tengah vertikal */
+  justify-content: center;
+  gap: 70px;
+  flex-wrap: wrap;           /* di HP: foto di atas, teks di bawah */
+  padding: 60px 24px;
+  position: relative;
+  overflow: hidden;
+  background: var(--latar);
+}
+
+/* Hiasan bentuk di latar, seperti di desain awal */
+.tentang::before,
+.tentang::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+}
+
+.tentang::before {
+  width: 300px;
+  height: 300px;
+  border: 3px solid #f6b3b3;
+  border-radius: 50%;
+  top: -110px;
+  left: -90px;
+}
+
+.tentang::after {
+  width: 220px;
+  height: 220px;
+  border: 3px solid #b5c2f7;
+  border-radius: 40px;
+  bottom: -70px;
+  right: -60px;
+  transform: rotate(20deg);
+}
+
+.tentang-foto,
+.tentang-isi {
+  position: relative;
+  z-index: 1;                /* di atas hiasan */
+}
+
+.foto {
+  display: block;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #d90000;       /* merah, seperti di desain */
+  box-shadow: 14px 14px 0 #ffd3d3;   /* bayangan tebal sebagai aksen */
+}
+
+.tentang-isi {
+  max-width: 480px;
+}
+
+.nama {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #444;
+  margin: 4px 0 12px;
+}
+
+.deskripsi {
+  font-size: 0.95rem;
+}
+
+/* 3 kotak info singkat */
+.info {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 18px;
+  flex-wrap: wrap;
+}
+
+.info div {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+}
+
+.info span {
+  display: block;
+  font-size: 0.75rem;
+  color: #777;
+}
+
+.info strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Label keahlian */
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chips span {
+  padding: 5px 14px;
+  background: #0a2250;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+/* ===== 3. SKILL ===== */
+.skill {
+  /* Latar gelap polos, sama dengan bagian kontak */
+  background: linear-gradient(135deg, #040c24, #0a1d4d);
+  color: #fff;
+  padding: 60px 24px;
+  display: flex;
+  align-items: center;       /* rata tengah vertikal */
+  justify-content: center;
+}
+
+.skill-isi {
+  width: 100%;
+  max-width: 680px;
+}
+
+.skill-sub {
+  margin-top: 4px;
+  color: #9fb0d6;
+  font-size: 0.9rem;
+}
+
+/* Daftar skill: dipisah garis tipis, tanpa kotak */
+.skill-daftar {
+  list-style: none;
+  margin-top: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.skill-baris {
+  display: flex;
+  justify-content: space-between;   /* nama di kiri, bulatan di kanan */
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.nama-skill {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.skill-baris small {
+  display: block;
+  font-size: 0.8rem;
+  color: #9fb0d6;
+}
+
+/* ----- BULATAN SKILL ----- */
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);   /* kosong */
+}
+
+.dots i.on {
+  background: #fff;                         /* terisi */
+}
+
+/* Animasi halus: bulatan menyala putih satu per satu saat bagian skill terlihat */
+.js .dots i.on {
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 0.4s ease-out;
+}
+
+.js .skill.tampil .dots i.on {
+  background: #fff;
+}
+
+/* Jeda tiap bulatan, supaya menyalanya berurutan */
+.js .skill.tampil .dots i:nth-child(1)  { transition-delay: 0.05s; }
+.js .skill.tampil .dots i:nth-child(2)  { transition-delay: 0.15s; }
+.js .skill.tampil .dots i:nth-child(3)  { transition-delay: 0.25s; }
+.js .skill.tampil .dots i:nth-child(4)  { transition-delay: 0.35s; }
+.js .skill.tampil .dots i:nth-child(5)  { transition-delay: 0.45s; }
+.js .skill.tampil .dots i:nth-child(6)  { transition-delay: 0.55s; }
+.js .skill.tampil .dots i:nth-child(7)  { transition-delay: 0.65s; }
+.js .skill.tampil .dots i:nth-child(8)  { transition-delay: 0.75s; }
+.js .skill.tampil .dots i:nth-child(9)  { transition-delay: 0.85s; }
+.js .skill.tampil .dots i:nth-child(10) { transition-delay: 0.95s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .dots i.on { transition: none; }
+}
+
+/* ===== 4. PROYEK ===== */
+.proyek {
+  /* Latar terang dengan titik-titik halus, beda dari bagian skill yang gelap */
+  background:
+    radial-gradient(rgba(10, 34, 80, 0.10) 1.5px, transparent 1.5px) 0 0 / 26px 26px,
+    var(--latar);
+  padding: 60px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.proyek-sub {
+  color: #555;
+  font-size: 0.9rem;
+  margin: 4px 0 32px;
+  text-align: center;
+}
+
+/* Susunan 2 x 2 */
+.proyek-grid {
+  width: 100%;
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.proyek-kartu {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;          /* gambar yang membesar saat hover tidak keluar kartu */
+  box-shadow: 0 6px 18px rgba(10, 34, 80, 0.12);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+/* Saat kursor di atas kartu: kartu naik sedikit */
+.proyek-kartu:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(10, 34, 80, 0.2);
+}
+
+/* Gambar proyek.
+   Kalau file gambar belum ada, gradasi biru di belakangnya yang tampil. */
+.proyek-gambar {
+  aspect-ratio: 16 / 9;
+  background:
+    var(--gambar) var(--posisi, center) / cover no-repeat,
+    linear-gradient(135deg, #0a2250, #2b2b6b);
+  transition: transform 0.4s;
+}
+
+.proyek-kartu:hover .proyek-gambar {
+  transform: scale(1.06);
+}
+
+/* Teks harus tetap di atas gambar yang membesar */
+.proyek-info {
+  position: relative;
+  background: #fff;
+  padding: 16px 20px 20px;
+}
+
+.proyek-info h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 8px 0 4px;
+}
+
+.proyek-info p {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Label kategori */
+.tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.tag.jaringan { background: #dbe6ff; color: #1b3f9e; }
+.tag.server   { background: #d9f7d9; color: #17701f; }
+.tag.software { background: #eadbff; color: #5a2a9e; }
+
+/* ===== 5. PENGALAMAN & PRESTASI ===== */
+.pengalaman {
+  background: var(--latar);
+  padding: 60px 24px;
+  display: flex;
+  align-items: center;       /* rata tengah vertikal */
+  justify-content: center;
+}
+
+/* Dua kolom: pengalaman (lebar) dan prestasi (sempit) */
+.pengalaman-isi {
+  width: 100%;
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.daftar {
+  list-style: none;          /* hilangkan angka bawaan */
+  margin-top: 18px;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+/* Satu baris pengalaman: dipisah garis tipis, tanpa kotak */
+.item {
+  padding: 18px 0;
+  border-top: 1px solid #e2e2e2;
+}
+
+.kategori {
+  display: block;
+  font-size: 0.8rem;
+  color: #8a8a8a;
+}
+
+.item p {
+  margin-top: 2px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ----- PRESTASI: tulisan besar dengan garis di kiri ----- */
+.prestasi {
+  margin-top: 18px;
+  padding-left: 22px;
+  border-left: 3px solid #0a2250;
+}
+
+.prestasi strong {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0a2250;
+}
+
+.prestasi p {
+  margin-top: 6px;
+  color: #555;
+}
+
+/* ===== 6. KONTAK ===== */
+.kontak {
+  /* Latar gelap yang sama dengan bagian skill */
+  background: linear-gradient(135deg, #040c24, #0a1d4d);
+  color: #fff;
+  padding: 60px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Dua kolom: info kiri, form kanan */
+.kontak-isi {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;              /* auto = rata tengah vertikal & horizontal */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.kontak h2 {
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.kontak-ajakan {
+  margin-top: 14px;
+  max-width: 360px;
+  color: #9fb0d6;
+}
+
+/* Daftar kontak: dipisah garis tipis, tanpa kotak */
+.kontak-daftar {
+  list-style: none;
+  margin-top: 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.kontak-daftar li {
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.kontak-daftar span {
+  display: block;
+  font-size: 0.8rem;
+  color: #9fb0d6;
+}
+
+.kontak-daftar p,
+.kontak-daftar a {
+  color: #fff;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.kontak-daftar a:hover {
+  text-decoration: underline;
+}
+
+/* ----- Form: kolom isian hanya bergaris bawah ----- */
+#formPesan {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+#formPesan label {
+  display: block;
+  font-size: 0.8rem;
+  color: #9fb0d6;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+textarea {
+  height: 110px;
+  resize: none;
+}
+
+/* Saat kolom diklik: garis bawah jadi putih terang */
+input:focus,
+textarea:focus {
+  border-bottom-color: #fff;
+}
+
+button {
+  align-self: flex-start;
+  padding: 12px 32px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+button:hover {
+  background: #fff;
+  color: #0a1d4d;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #9fb0d6;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ===== HIASAN LATAR ===== */
+/* Tentang Saya: kumpulan titik kecil di pojok kiri bawah
+   (lingkaran dan kotak garis di pojok lain sudah ada di bagian Tentang Saya) */
+.hias-titik {
+  position: absolute;
+  left: 6%;
+  bottom: 10%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(rgba(10, 34, 80, 0.2) 2px, transparent 2px) 0 0 / 20px 20px;
+  z-index: 0;
+}
+
+/* Skill: lingkaran bergaris tipis di pojok kanan atas, memudar ke tepi */
+.skill {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill::before {
+  content: "";
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  right: -230px;
+  top: -230px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0, transparent 39px,
+    rgba(255, 255, 255, 0.10) 39px, rgba(255, 255, 255, 0.10) 40px
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+}
+
+.skill-isi {
+  position: relative;
+  z-index: 1;                /* isi tetap di atas hiasan */
+}
+
+/* Pengalaman & Prestasi: lingkaran bergaris tipis di pojok kiri bawah */
+.pengalaman {
+  position: relative;
+  overflow: hidden;
+}
+
+.pengalaman::before {
+  content: "";
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  left: -230px;
+  bottom: -230px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0, transparent 39px,
+    rgba(109, 40, 217, 0.12) 39px, rgba(109, 40, 217, 0.12) 40px
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+}
+
+.pengalaman-isi {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== ELEMEN TAMBAHAN ===== */
+/* Navigasi titik di sisi kanan.
+   mix-blend-mode: difference membuat warnanya otomatis kebalikan dari latar:
+   gelap di bagian terang, terang di bagian gelap. */
+.titik-nav {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 50;
+  mix-blend-mode: difference;
+}
+
+.titik-nav a {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.titik-nav a:hover {
+  transform: scale(1.3);
+}
+
+.titik-nav a.aktif {
+  background: #fff;          /* titik bagian yang sedang dibaca terisi */
+}
+
+/* Warna saat teks diblok dengan kursor */
+::selection {
+  background: var(--utama);
+  color: #fff;
+}
+
+/* Garis tepi saat link atau tombol dipilih dengan keyboard (Tab) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--utama);
+  outline-offset: 3px;
+}
+
+/* ===== ANIMASI MUNCUL SAAT DI-SCROLL ===== */
+/* Awalnya transparan dan sedikit turun, lalu naik dan terlihat saat masuk layar.
+   Hanya aktif kalau JavaScript menyala (class "js" dipasang di <head>). */
+.js .muncul {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.js .muncul.terlihat {
+  opacity: 1;
+  transform: none;
+}
+
+/* Jeda kecil untuk elemen kedua, supaya muncul bergantian */
+.hero-foto.muncul,
+.tentang-isi.muncul,
+.proyek-sub.muncul {
+  transition-delay: 0.15s;
+}
+
+.proyek-grid.muncul {
+  transition-delay: 0.3s;
+}
+
+/* Pengunjung yang mematikan animasi di perangkatnya: langsung tampil */
+@media (prefers-reduced-motion: reduce) {
+  .js .muncul {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ===== TAMPILAN HP (layar kecil) ===== */
+@media (max-width: 600px) {
+  .tentang { gap: 36px; }
+  .foto { width: 200px; height: 200px; }
+  .titik-nav { display: none; }
+  .hias-titik { display: none; }
+  .menu { padding: 18px 20px; }
+  .logo { font-size: 1.1rem; }
+  .menu-link { gap: 14px; font-size: 0.8rem; }
+  .skill-baris { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .proyek-grid { grid-template-columns: 1fr; }
+  .proyek-gambar { aspect-ratio: 16 / 7; }
+  .pengalaman-isi { grid-template-columns: 1fr; gap: 44px; }
+  .kontak-isi { grid-template-columns: 1fr; gap: 40px; }
+}

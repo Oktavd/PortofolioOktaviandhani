@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!-- Bahasa halaman = Indonesia -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- Supaya tampilan pas di HP -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio Oktaviandhani Dwi C.P.</title>
+
+  <!-- Font Poppins dari Google (kalau offline, otomatis pakai font bawaan) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Hubungkan dengan file CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Tandai bahwa JavaScript aktif (animasi hanya jalan kalau JavaScript aktif) -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ===== 1. HOME (bagian paling atas) ===== -->
+  <header id="home" class="hero">
+
+    <!-- Menu atas: logo di kiri, link di kanan -->
+    <nav class="menu">
+      <a href="#home" class="logo">oktdhaniputra</a>
+      <div class="menu-link">
+        <a href="#home">Beranda</a>
+        <a href="#tentang">Tentang Saya</a>
+        <a href="#proyek">Portofolio</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </nav>
+
+    <div class="hero-isi">
+
+      <!-- Kiri: teks -->
+      <div class="hero-teks muncul">
+        <p class="sapaan">Halo Semua, Saya</p>
+        <h1>Oktaviandhani Dwi C.P.</h1>
+        <p class="peran">Siswa TJKT di <strong>SMKN 2 Kudus</strong></p>
+        <p class="hero-deskripsi">
+          Website ini berisi portofolio singkat saya. Saya tertarik pada
+          keamanan jaringan dan pemrograman software.
+        </p>
+        <div class="hero-tombol">
+          <a href="#kontak" class="tombol">Hubungi Saya</a>
+          <!-- Ganti nama file sesuai CV-mu. Simpan di folder files/ -->
+          <a href="files/CV dan Sertifikat Oktaviandhani.pdf" class="tombol-cv" download>Unduh CV</a>
+        </div>
+      </div>
+
+      <!-- Kanan: foto (PNG tanpa background) dengan lingkaran ungu di belakangnya -->
+      <div class="hero-foto muncul">
+        <div class="lingkaran"></div>
+        <img src="img/ProfilTransparan.png" alt="Foto Oktaviandhani">
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ===== 2. TENTANG SAYA ===== -->
+  <section id="tentang" class="tentang">
+
+    <!-- Hiasan: kumpulan titik kecil di latar -->
+    <span class="hias-titik"></span>
+
+    <!-- Kiri: foto besar -->
+    <div class="tentang-foto muncul">
+      <!-- Ganti img/foto.jpg dengan fotomu -->
+      <img src="img/Profil.jpeg" alt="Foto Oktaviandhani" class="foto">
+    </div>
+
+    <!-- Kanan: teks, info singkat, dan keahlian -->
+    <div class="tentang-isi muncul">
+      <h2>Tentang Saya</h2>
+      <p class="nama">Oktaviandhani Dwi C.P.</p>
+      <p class="deskripsi">
+        Saya siswa TKJ yang tertarik pada keamanan jaringan dan pemrograman software.
+        Saya menguasai subnetting, VLAN, dan firewall dasar, serta suka belajar mandiri
+        lewat lab virtual. Saya ingin mendalami keamanan jaringan dan pemrograman software di perguruan tinggi.
+      </p>
+
+      <!-- 3 kotak info singkat -->
+      <div class="info">
+        <div>
+          <span>Sekolah</span>
+          <strong>SMKN 2 Kudus</strong>
+        </div>
+        <div>
+          <span>Jurusan</span>
+          <strong>TJKT</strong>
+        </div>
+      </div>
+
+      <!-- Label keahlian -->
+      <div class="chips">
+        <span>Subnetting</span>
+        <span>VLAN</span>
+        <span>Firewall dasar</span>
+        <span>Programing C#</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== 3. SKILL ===== -->
+  <section id="skill" class="skill">
+    <div class="skill-isi muncul">
+      <h2>Skill</h2>
+      <p class="skill-sub">Kemampuan yang saya pelajari dan praktikkan</p>
+
+      <!-- Tiap baris punya 10 bulatan. class="on" = terisi (putih), tanpa class = kosong -->
+      <ul class="skill-daftar">
+        <li class="skill-baris">
+          <div>
+            <span class="nama-skill">C#</span>
+            <small>Pemrograman</small>
+          </div>
+          <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        </li>
+        <li class="skill-baris">
+          <div>
+            <span class="nama-skill">Linux</span>
+            <small>Sistem operasi</small>
+          </div>
+          <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        </li>
+        <li class="skill-baris">
+          <div>
+            <span class="nama-skill">Subneting</span>
+            <small>Jaringan</small>
+          </div>
+          <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        </li>
+        <li class="skill-baris">
+          <div>
+            <span class="nama-skill">Konfigurasi</span>
+            <small>Jaringan</small>
+          </div>
+          <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 4. PROYEK ===== -->
+  <section id="proyek" class="proyek">
+    <h2 class="muncul">Proyek</h2>
+    <p class="proyek-sub muncul">lihat apa saja yang telah saya buat</p>
+
+    <!-- 4 kartu proyek. Ganti nama file gambar dan teks penjelasannya sesuai proyekmu -->
+    <div class="proyek-grid muncul">
+
+      <article class="proyek-kartu">
+        <div class="proyek-gambar" style="--gambar: url('img/FTTH.jpg')"></div>
+        <div class="proyek-info">
+          <span class="tag jaringan">Jaringan</span>
+          <h3>FTTH</h3>
+          <p>Jaringan internet fiber optik yang dipasang sampai ke rumah.</p>
+        </div>
+      </article>
+
+      <article class="proyek-kartu">
+        <div class="proyek-gambar" style="--gambar: url('img/Mikrotik.png')"></div>
+        <div class="proyek-info">
+          <span class="tag jaringan">Jaringan</span>
+          <h3>Konfigurasi Mikrotik</h3>
+          <p>Pengaturan router Mikrotik untuk mengatur dan mengamankan jaringan.</p>
+        </div>
+      </article>
+
+      <article class="proyek-kartu">
+        <div class="proyek-gambar" style="--gambar: url('img/WebDebianFoto.jpg')"></div>
+        <div class="proyek-info">
+          <span class="tag server">Server</span>
+          <h3>Web Server Debian</h3>
+          <p>Server web di Debian yang menyajikan website agar bisa diakses.</p>
+        </div>
+      </article>
+
+      <article class="proyek-kartu">
+        <div class="proyek-gambar" style="--gambar: url('img/editingevolved.png')"></div>
+        <div class="proyek-info">
+          <span class="tag software">Software</span>
+          <h3>Pembuatan Software Berbasis Bisnis</h3>
+          <p>Aplikasi yang dibuat untuk membantu kebutuhan usaha.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== 5. PENGALAMAN & PRESTASI ===== -->
+  <section id="pengalaman" class="pengalaman">
+    <div class="pengalaman-isi muncul">
+
+      <!-- Kiri: daftar pengalaman -->
+      <div>
+        <h2>Pengalaman</h2>
+        <ul class="daftar">
+          <li class="item">
+            <span class="kategori">Pendidikan</span>
+            <p>Siswa TJKT di SMKN 2 Kudus</p>
+          </li>
+          <li class="item">
+            <span class="kategori">Magang</span>
+            <p>Magang di PT. Media Sarana Data (GMEDIA)</p>
+          </li>
+          <li class="item">
+            <span class="kategori">Lomba</span>
+            <p>Peserta Lomba Pengembangan Website Sekolah Nasional JHIC 2025</p>
+          </li>
+          <li class="item">
+            <span class="kategori">Lomba</span>
+            <p>Peserta Lomba Kompetensi Siswa Kabupaten</p>
+          </li>
+          <li class="item">
+            <span class="kategori">Organisasi</span>
+            <p>Anggota Pengurus OSIS SMKN 2 Kudus selama 2 Periode</p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Kanan: prestasi -->
+      <div>
+        <h2>Prestasi</h2>
+        <div class="prestasi">
+          <strong>Finalis</strong>
+          <p>Lomba Pengembangan Website Sekolah Nasional(JHIC 2025)</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 6. KONTAK ===== -->
+  <footer id="kontak" class="kontak">
+    <div class="kontak-isi muncul">
+
+      <!-- Kiri: ajakan dan info kontak -->
+      <div class="kontak-info">
+        <h2>Kontak</h2>
+        <p class="kontak-ajakan">
+          Ada pertanyaan atau ingin berdiskusi? Kirim pesan, saya akan membalasnya secepatnya.
+        </p>
+        <ul class="kontak-daftar">
+          <li>
+            <span>Akun</span>
+            <p>@oktdhaniputra</p>
+          </li>
+          <li>
+            <span>WhatsApp</span>
+            <a href="https://wa.me/6289673175111" target="_blank">089673175111</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Kanan: form. Pesan akan dikirim lewat WhatsApp (lihat script di bawah) -->
+      <form id="formPesan">
+        <label>Nama
+          <input type="text" id="nama" required>
+        </label>
+        <label>Pesan
+          <textarea id="pesan" required></textarea>
+        </label>
+        <button type="submit">Kirim pesan</button>
+      </form>
+
+    </div>
+    <p class="copyright">Copyright &copy; 2026 Oktaviandhani Dwi C.P.</p>
+  </footer>
+
+  <!-- Navigasi titik di sisi kanan: menunjukkan bagian yang sedang dibaca -->
+  <nav class="titik-nav" aria-label="Navigasi bagian">
+    <a href="#home" title="Beranda" class="aktif"></a>
+    <a href="#tentang" title="Tentang Saya"></a>
+    <a href="#skill" title="Skill"></a>
+    <a href="#proyek" title="Proyek"></a>
+    <a href="#pengalaman" title="Pengalaman"></a>
+    <a href="#kontak" title="Kontak"></a>
+  </nav>
+
+  <script>
+    // Saat tombol ditekan, buka WhatsApp dengan isi pesan yang sudah diketik.
+    // Nomor ditulis tanpa 0 di depan, diganti kode negara 62.
+    document.getElementById('formPesan').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nama = document.getElementById('nama').value;
+      var isi = document.getElementById('pesan').value;
+      var teks = 'Halo, saya ' + nama + '. ' + isi;
+      var url = 'https://wa.me/6289673175111?text=' + encodeURIComponent(teks);
+      window.open(url, '_blank');
+    });
+  </script>
+
+  <script>
+    // Bar skill terisi dengan animasi saat bagian skill terlihat di layar.
+    // Kalau JavaScript mati, bar tetap tampil penuh sesuai angkanya.
+    document.documentElement.classList.add('js');
+    var skill = document.getElementById('skill');
+    new IntersectionObserver(function (data, pengamat) {
+      if (data[0].isIntersecting) {
+        skill.classList.add('tampil');
+        pengamat.disconnect();   // animasi hanya sekali
+      }
+    }, { threshold: 0.4 }).observe(skill);
+  </script>
+
+  <script>
+    // Tandai titik navigasi sesuai bagian yang sedang tampil di layar
+    var titik = document.querySelectorAll('.titik-nav a');
+    var daftarId = ['home', 'tentang', 'skill', 'proyek', 'pengalaman', 'kontak'];
+    var pengamatBagian = new IntersectionObserver(function (data) {
+      data.forEach(function (d) {
+        if (d.isIntersecting) {
+          titik.forEach(function (t) {
+            t.classList.toggle('aktif', t.getAttribute('href') === '#' + d.target.id);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+    daftarId.forEach(function (id) {
+      pengamatBagian.observe(document.getElementById(id));
+    });
+  </script>
+
+  <script>
+    // Elemen berclass "muncul" mulai kosong, lalu tampil saat masuk ke layar.
+    var elemenMuncul = document.querySelectorAll('.muncul');
+    var pengamatMuncul = new IntersectionObserver(function (data, pengamat) {
+      data.forEach(function (d) {
+        if (d.isIntersecting) {
+          d.target.classList.add('terlihat');
+          pengamat.unobserve(d.target);   // animasi hanya sekali per elemen
+        }
+      });
+    }, { threshold: 0.2 });
+    elemenMuncul.forEach(function (el) {
+      pengamatMuncul.observe(el);
+    });
+  </script>
+
+</body>
+</html>
